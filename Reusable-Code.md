@@ -7,47 +7,45 @@ postman.setEnvironmentVariable("commonTests", () => {
 ```
 These are test that are ran on every call of the commonTest.
 ```    
-    tests["Response time is less than 500ms"] = responseTime < 500;
-    tests['JSON array is not empty'] = (responseBody.length > 0);
-    pm.test(environment.requestName + "Response must be valid and have a body", function () {
-                pm.response.to.be.json; // this assertion checks if a body  exists
-    });
+tests["Response time is less than 500ms"] = responseTime < 500;
+tests['JSON array is not empty'] = (responseBody.length > 0);
+pm.test(environment.requestName + "Response must be valid and have a body", function () {
+            pm.response.to.be.json; // this assertion checks if a body  exists
+});
 ```
 We then create a function within commonTest for the Successful test we will run.
 ```
-    var positive = () => {
-        tests["Status code is 200"] = responseCode.code === 200;
-        pm.test(environment.requestName + "Response does not error", function () { 
-            pm.response.to.not.be.error; 
-            pm.response.to.not.have.jsonBody("error"); 
-        });        
-    }
+var positive = () => {
+  tests["Status code is 200"] = responseCode.code === 200;
+  pm.test(environment.requestName + "Response does not error", function () { 
+     pm.response.to.not.be.error; 
+     pm.response.to.not.have.jsonBody("error"); 
+  });        
+}
 ```
 This is a function for the negative test, or the test we want to fail.
 ```
-    var negative = (arg=400) => {
-        if(arg===400){
-            tests[environment.requestName + "Status code is 400"] = responseCode.code === 400;
-        }else if(arg===404){
-            tests[environment.requestName + "Status code is 404"] = responseCode.code === 404;
-        }else if(arg===500){
-            tests[environment.requestName + "Status code is 500"] = responseCode.code === 500;
-        }
-        
-        pm.test(environment.requestName + "Has correct schema", function() {
-            pm.response.to.be.error;
-        });
-        
-    }
+var negative = (arg=400) => {
+     if(arg===400){
+        tests[environment.requestName + "Status code is 400"] = responseCode.code === 400;
+     }else if(arg===404){
+        tests[environment.requestName + "Status code is 404"] = responseCode.code === 404;
+     }else if(arg===500){
+        tests[environment.requestName + "Status code is 500"] = responseCode.code === 500;
+     }
+     pm.test(environment.requestName + "Has correct schema", function() {
+        pm.response.to.be.error;
+     });        
+}
 ```
 Lastly we return the functions, so we can call them from outside the environmental variable
 ```
-    return {
-        testType: {
-            positive,
-            negative
-        }
-    };
+return {
+  testType: {
+    positive,
+    negative
+    }
+};
 });
 ```
 ### For positive test
