@@ -58,7 +58,7 @@ Below is checking that the data has the correct schema. If we wanted to check co
 pm.test("Has correct schema", function() {
        pm.expect(jsonData.str).to.be.a("string");
        pm.expect(jsonData.numArray[0]).to.be.a("number");
-       pm.expect(jsonData.numArray[0]).to.be.a("integer");
+       pm.expect(jsonData.numArray[1]).to.be.a("integer");
        pm.expect(jsonData.bool).to.be.a("boolean");
 });
 ```
