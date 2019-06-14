@@ -27,8 +27,10 @@ You can also run the collection and environment by using the Website links to th
 ## Continuous Integration
 I have ran newman a couple different ways over the years. When using a CI runner on a vm I used the below code that would go through all the collections in a folder and output the test as a html report. I did not like Newman's default template so I looked around and found the Guy who's [Github](https://github.com/DannyDainton/All-Things-Postman) taught me all about postman had his own template that you can find [here](https://github.com/DannyDainton/newman-reporter-htmlextra).
 
-`- for collection in ./folder/*.json; do newman run "$collection" -x -e ENV.postman_environment.json -r htmlextra --reporter-htmlextra-darkTheme --reporter-htmlextra-export ./reports/"$collection".html; done
-`
+`- for collection in ./folder/*.json; do newman run "$collection" -x -e ENV.postman_environment.json -r htmlextra --reporter-htmlextra-darkTheme --reporter-htmlextra-export ./reports/"$collection".html; done`
+
+The `-x` is surrpresses the exit code so all the test can run and report with no issues.
+
 ### [CircleCI](https://circleci.com/orbs/registry/orb/postman/newman)
 For this repo however I use CircleCI which uses Orbs. The code below is my .circleci/config.yml
 ```
