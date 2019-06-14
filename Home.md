@@ -2,5 +2,5 @@ This is where I practice Testing using Postman and their Chai testing scripts. I
 
 As I learn more and create more test I will add to this wiki and project.
 
-## Learrning
+## Learning
 If you would like to learn this repo for learning fill free. I am updating the wiki in order to help others learn and for me to retain what I have learned.
