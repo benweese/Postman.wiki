@@ -16,11 +16,11 @@ Below is an example of how you can confirm a schema on various different things.
 ```
 const jsonData = pm.response.json();
 pm.test("Has correct schema", function() {
-       pm.expect(jsonData.str).to.be.a("string");
-       pm.expect(jsonData.numArray).to.be.an("array");
-       pm.expect(jsonData.numArray[0]).to.be.a("number");
-       pm.expect(jsonData.numArray[1]).to.be.a("integer");
-       pm.expect(jsonData.bool).to.be.a("boolean");
+       pm.expect(jsonData.str).to.be.a("string", "This is a message that shown on a fail");
+       pm.expect(jsonData.numArray).to.be.an("array", "This is a message that shown on a fail");
+       pm.expect(jsonData.numArray[0]).to.be.a("number", "This is a message that shown on a fail");
+       pm.expect(jsonData.numArray[1]).to.be.a("integer", "This is a message that shown on a fail");
+       pm.expect(jsonData.bool).to.be.a("boolean", "This is a message that shown on a fail");
 });
 ```
 ### `pm.expect();`
