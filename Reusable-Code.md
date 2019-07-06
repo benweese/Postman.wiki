@@ -7,16 +7,19 @@ postman.setEnvironmentVariable("commonTests", () => {
 ```
 These are test that are ran on every call of the commonTest.
 ```    
-tests["Response time is less than 500ms"] = responseTime < 500;
-tests['JSON array is not empty'] = (responseBody.length > 0);
+pm.test("Response time is less than 200ms", function () {
+   pm.expect(pm.response.responseTime).to.be.below(200);
+});
 pm.test(environment.requestName + "Response must be valid and have a body", function () {
-            pm.response.to.be.json; // this assertion checks if a body  exists
+   pm.response.to.be.json; // this assertion checks if a body  exists
 });
 ```
 We then create a function within commonTest for the Successful test we will run.
 ```
 var positive = () => {
-  tests["Status code is 200"] = responseCode.code === 200;
+  pm.test("Status code is 200", function () {
+     pm.response.to.have.status(200);
+  });
   pm.test(environment.requestName + "Response does not error", function () { 
      pm.response.to.not.be.error; 
      pm.response.to.not.have.jsonBody("error"); 
@@ -27,11 +30,17 @@ This is a function for the negative test, or the test we want to fail.
 ```
 var negative = (arg=400) => {
      if(arg===400){
-        tests[environment.requestName + "Status code is 400"] = responseCode.code === 400;
+        pm.test("Status code is 400", function () {
+            pm.response.to.have.status(400);
+        });
      }else if(arg===404){
-        tests[environment.requestName + "Status code is 404"] = responseCode.code === 404;
+        pm.test("Status code is 404", function () {
+            pm.response.to.have.status(404);
+        });
      }else if(arg===500){
-        tests[environment.requestName + "Status code is 500"] = responseCode.code === 500;
+        pm.test("Status code is 500", function () {
+            pm.response.to.have.status(500);
+        });
      }
      pm.test(environment.requestName + "Has correct schema", function() {
         pm.response.to.be.error;
