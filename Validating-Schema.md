@@ -85,7 +85,5 @@ var schema = {
      }
   }
 };
-pm.test('Schema is valid', function() {
-   tests["Schema is valid"] = tv4.validate(JSON.parse(responseBody), schema);
-});
+tests["Schema is valid"] = tv4.validate(JSON.parse(responseBody), schema);
 ```
