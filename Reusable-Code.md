@@ -1,4 +1,4 @@
-The below example is a way to use reusable code. You can store a common test inside a function and then store that function in the Environmental Variable. You want this to be the first call in the collection so that all other calls after can use the functions from the Environmental Variable.
+The below example is a way to use reusable code. You can store a common test inside a function and then store that function in the Environmental Variable. You want this to be the first call in the collection so that all other calls after can use the functions from the Environmental Variable. The best place for this is inside the pre-request scripts for the call.
 
 ## Example
 Here we create a function that is then stored in the environmental variable. This is so we can then call this from any following test. This must be in the first test of the collection or collection folder.
